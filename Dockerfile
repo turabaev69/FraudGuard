@@ -19,5 +19,8 @@ COPY . .
 # 7. Konteyner qaysi portда tinglashini bildiramiz
 EXPOSE 8000
 
-# 8. Serverni ishga tushirish — dev-server emas, gunicorn
-CMD ["uv", "run", "gunicorn", "--bind", "0.0.0.0:8000", "main:app"]
+CMD ["uv", "run", "gunicorn", "main:app", \
+     "--bind", "0.0.0.0:8000", \
+     "--workers", "2", \
+     "--timeout", "120", \
+     "--preload"]
